@@ -151,3 +151,22 @@ function showCopySuccess(btn) {
         }, 2000);
     }
 }
+
+/**
+ * Switch Team Showcase Step
+ * @param {number} index - Index of the step to activate
+ */
+function switchShowcase(index) {
+    const steps = document.querySelectorAll('.showcase-step');
+    const images = document.querySelectorAll('.showcase-img');
+    
+    steps.forEach((step, i) => {
+        if (index === i) {
+            step.classList.add('active');
+            images[i].classList.add('active');
+        } else {
+            step.classList.remove('active');
+            images[i].classList.remove('active');
+        }
+    });
+}
