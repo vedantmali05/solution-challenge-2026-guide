@@ -681,6 +681,157 @@ section {
     border: 2px dashed rgba(66, 133, 244, 0.3);
 }
 
+.team-formation-section {
+    max-width: none !important;
+    width: 100%;
+    padding: 0;
+}
+
+/* Showcase Styling - Full Width Theme */
+.team-showcase {
+    background-color: #ffffff;
+    border-radius: 0; /* Removed for full-edge feel */
+    padding: 100px 8%;
+    margin: 0;
+    color: var(--text-primary);
+    display: flex;
+    gap: 8%;
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    box-shadow: none;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.showcase-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.showcase-step {
+    padding-left: 28px;
+    border-left: 2px solid #e0e0e0;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.showcase-step.active {
+    border-left: 2px solid var(--google-blue);
+}
+
+.showcase-step h4 {
+    font-size: 1.6rem;
+    font-weight: 500;
+    margin-bottom: 0px;
+    color: var(--text-secondary);
+    transition: color 0.3s ease;
+}
+
+.showcase-step.active h4 {
+    color: var(--google-blue);
+}
+
+.showcase-step .step-desc {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 400px;
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.showcase-step.active .step-desc {
+    max-height: 200px;
+    opacity: 1;
+    margin-top: 16px;
+}
+
+.showcase-right {
+    flex: 2;
+    aspect-ratio: 16 / 9;
+    background: #f8f9fa;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.07);
+    border: 1px solid rgba(0,0,0,0.03);
+    padding: 10px; /* Small safe zone */
+}
+
+.showcase-img {
+    position: absolute;
+    top: 10px; /* Matches container padding */
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: calc(100% - 20px);
+    height: calc(100% - 20px);
+    object-fit: contain; /* Ensures 100% visibility without crop */
+    background: transparent;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    transform: none; /* Removed scaling to avoid any chance of crop */
+}
+
+.showcase-img.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.showcase-btn {
+    background-color: var(--google-blue);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    align-self: flex-start;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+}
+
+.showcase-btn:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(66, 133, 244, 0.2);
+}
+
+.badge {
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: #e8f0fe;
+    color: var(--google-blue);
+    margin-left: 10px;
+    vertical-align: middle;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badge.member {
+    background: #e6f4ea;
+    color: var(--google-green);
+}
+
+@media (max-width: 992px) {
+    .team-showcase {
+        flex-direction: column;
+        padding: 40px 30px;
+        gap: 40px;
+    }
+    .showcase-right {
+        width: 100%;
+    }
+}
+
 .referral-label {
     text-transform: uppercase;
     font-size: 0.8rem;
