@@ -112,8 +112,9 @@ function copyToClipboard(text, btn) {
  * @param {HTMLElement} btn - The container that triggered the copy
  */
 function showCopySuccess(btn) {
-    // 1. Specialized feedback for the High-End Dark Card
-    if (btn && btn.classList.contains('referral-card-dark')) {
+    // 1. Specialized feedback for the High-End Cards (Dark & Light)
+    if (btn && (btn.classList.contains('referral-card-dark') || btn.classList.contains('referral-card-light'))) {
+        const isLight = btn.classList.contains('referral-card-light');
         const originalBorder = btn.style.borderColor;
         btn.style.borderColor = '#34A853';
         btn.classList.add('is-copied');

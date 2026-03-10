@@ -260,7 +260,7 @@ section {
 .info-subtext {
     display: block;
     font-size: 0.85rem;
-    color: var(--google-red);
+    color: var(--google-blue);
     font-weight: 600;
     margin-top: 2px;
 }
@@ -322,6 +322,51 @@ section {
     font-size: 0.75rem;
     font-weight: 400;
     text-transform: lowercase;
+}
+
+/* Light Referral Card for Step 3 */
+.referral-card-light {
+    background: #ffffff;
+    padding: 24px 40px;
+    border-radius: 16px;
+    border: 2px dashed rgba(66, 133, 244, 0.3);
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 100%;
+    max-width: 320px;
+    user-select: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.referral-card-light:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: var(--google-blue);
+    background: #f8faff;
+}
+
+.referral-card-light .card-label {
+    color: #5f6368;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.referral-card-light .card-code {
+    font-size: 3.2rem;
+    font-weight: 800;
+    color: var(--google-blue);
+    margin: 8px 0;
+}
+
+.referral-card-light .card-hint {
+    color: #70757a;
+    font-size: 0.8rem;
+}
+
+.referral-card-light.is-copied .card-code {
+    color: var(--google-green) !important;
 }
 
 
@@ -390,7 +435,7 @@ section {
 }
 
 .link-red-underline {
-    color: var(--google-red);
+    color: var(--google-blue);
     text-decoration: underline;
     font-weight: 600;
     transition: opacity 0.2s;
@@ -398,6 +443,65 @@ section {
 
 .link-red-underline:hover {
     opacity: 0.8;
+}
+
+.link-blue-underline {
+    color: var(--google-blue);
+    text-decoration: underline;
+    font-weight: 600;
+    transition: opacity 0.2s;
+}
+
+.link-blue-underline:hover {
+    opacity: 0.8;
+}
+
+.btn-blue-outline {
+    display: inline-flex;
+    align-items: center;
+    background-color: transparent;
+    color: var(--google-blue);
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid var(--google-blue);
+    transition: all 0.2s ease;
+    font-size: 1rem;
+    margin-top: 16px;
+}
+
+.btn-blue-outline:hover {
+    background-color: var(--google-blue);
+    color: white;
+}
+
+.btn-h2s-gradient {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--google-blue), var(--primary-dark));
+    color: white;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    margin-top: 20px;
+    box-shadow: 0 4px 15px rgba(66, 133, 244, 0.3);
+}
+
+.btn-h2s-gradient:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(66, 133, 244, 0.4);
+    background: linear-gradient(135deg, var(--primary-dark), var(--google-blue));
+}
+
+.link-h2s {
+    color: #FF4B2B;
+    text-decoration: underline;
+    font-weight: 600;
 }
 
 @media (max-width: 1024px) {
@@ -556,6 +660,7 @@ section {
     text-decoration: none;
     transition: var(--transition);
     font-size: 1.1rem;
+    white-space: nowrap;
 }
 
 .secondary-btn {
@@ -568,6 +673,7 @@ section {
     border: 2px solid var(--bg-blue);
     transition: var(--transition);
     font-size: 1.1rem;
+    white-space: nowrap;
 }
 
 .secondary-btn:hover {
@@ -631,6 +737,195 @@ section {
     justify-content: center;
     font-size: 0.8rem;
     flex-shrink: 0;
+}
+
+.step-list {
+    list-style: none;
+    padding: 0;
+    counter-reset: step-counter;
+    display: flex;
+    flex-direction: column;
+    gap: 16px; /* Space between cards */
+}
+
+.step-list > li {
+    position: relative;
+    padding: 20px 20px 20px 56px;
+    background-color: rgba(52, 168, 83, 0.04); /* Very transparent green */
+    border: 1px solid rgba(52, 168, 83, 0.1);
+    border-radius: 16px;
+    counter-increment: step-counter;
+    transition: all 0.2s ease;
+}
+
+.step-list > li:hover {
+    background-color: rgba(52, 168, 83, 0.07);
+    border-color: rgba(52, 168, 83, 0.2);
+}
+
+.step-list > li::before {
+    content: counter(step-counter);
+    position: absolute;
+    left: 16px;
+    top: 22px; /* Adjusted downward to align with text center-line */
+    width: 28px;
+    height: 28px;
+    background: var(--google-green);
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* Blue tile for Registration steps */
+.step-card-tile-blue {
+    padding: 24px;
+    background-color: rgba(66, 133, 244, 0.04); /* Very transparent Google Blue */
+    border: 1px solid rgba(66, 133, 244, 0.1);
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+.step-list-blue {
+    list-style: none;
+    padding: 0;
+    counter-reset: step-counter-blue;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.step-list-blue > li {
+    position: relative;
+    padding: 20px 20px 20px 56px;
+    background-color: rgba(66, 133, 244, 0.04);
+    border: 1px solid rgba(66, 133, 244, 0.1);
+    border-radius: 16px;
+    counter-increment: step-counter-blue;
+    transition: all 0.2s ease;
+}
+
+.step-list-blue > li:hover {
+    background-color: rgba(66, 133, 244, 0.07);
+    border-color: rgba(66, 133, 244, 0.2);
+}
+
+.step-list-blue > li::before {
+    content: counter(step-counter-blue);
+    position: absolute;
+    left: 16px;
+    top: 22px;
+    width: 28px;
+    height: 28px;
+    background: var(--google-blue);
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* Flex step for saving space */
+.flex-step {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Horizontal layout for text + image */
+.flex-step-content {
+    display: flex;
+    gap: 40px; /* Increased gap for better column separation */
+    align-items: flex-start;
+}
+
+.flex-text-side {
+    flex: 1.2;
+}
+
+.flex-img-side {
+    flex: 1;
+    min-width: 0;
+}
+
+.flex-img-side img {
+    margin: 0 !important; /* Overriding default step-img margins */
+}
+
+@media (max-width: 900px) {
+    .flex-step-content {
+        flex-direction: column;
+        gap: 16px;
+    }
+}
+
+.btn-compact-blue {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: transparent;
+    color: var(--google-blue);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1.5px solid var(--google-blue);
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.btn-compact-blue:hover {
+    background-color: var(--google-blue);
+    color: white;
+}
+
+.sub-step-list {
+    list-style: none;
+    padding: 16px 0 0 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.sub-step-list li {
+    font-size: 0.95rem;
+}
+
+.sub-step-list li::before {
+    content: "•";
+    color: var(--google-blue);
+    font-size: 1.5rem;
+    line-height: 0;
+    margin-right: 12px;
+}
+
+.sub-pill {
+    background: var(--google-blue);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.step-img-placeholder {
+    width: 100%;
+    margin: 16px 0;
+    border-radius: 12px;
+    border: 2px solid #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    background: #f1f3f4;
+    display: block;
 }
 
 .highlight-line {
@@ -916,6 +1211,34 @@ section {
     margin: 0 auto;
     font-size: 0.9rem;
     color: var(--text-secondary);
+}
+
+/* Google Yellow Button */
+.btn-yellow-solid {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--google-yellow);
+    color: #202124;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: none;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 12px rgba(251, 188, 4, 0.2);
+    white-space: nowrap;
+}
+
+.btn-yellow-solid:hover {
+    background-color: #f7b102; /* Slightly darker yellow */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(251, 188, 4, 0.3);
+}
+
+.btn-yellow-solid:active {
+    transform: translateY(0);
 }
 
 /* Sticky Register Button */
