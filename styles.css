@@ -43,9 +43,10 @@
     --max-width: 1200px;
     
     /* Spacing System */
-    --section-gap: 140px;
-    --sub-section-gap: 40px;
+    --section-gap: 100px;
+    --sub-section-gap: 32px;
     --side-padding: 40px;
+    --left-col-width: 340px;
     --column-gap: 80px;
 }
 
@@ -86,13 +87,9 @@ section {
 }
 
 /* Steps Navigation */
+/* Onboarding Layout Refinement */
 .onboarding-flex-container {
-    display: flex;
-    gap: var(--column-gap);
-    max-width: var(--max-width);
-    width: 100%;
-    padding: 0 var(--side-padding);
-    align-items: flex-start;
+    display: contents; /* Grid logic handled by container */
 }
 
 .steps-nav-vertical {
@@ -610,16 +607,23 @@ section {
 
 /* Landing Overview Section */
 .landing-overview {
-    padding: var(--section-gap) 0 var(--sub-section-gap);
+    padding: 100px 0 var(--sub-section-gap);
     background: white;
 }
 
-.overview-container {
+.onboarding {
+    padding: 0 0 var(--section-gap) 0;
+    background: #ffffff;
+}
+
+/* Base Grid System */
+.onboarding-grid, .team-grid {
     display: grid;
-    grid-template-columns: 1fr 1.5fr;
+    grid-template-columns: var(--left-col-width) 1fr;
     gap: var(--column-gap);
     max-width: var(--max-width);
     width: 100%;
+    margin: 0 auto;
     padding: 0 var(--side-padding);
 }
 
@@ -1231,7 +1235,7 @@ section {
 }
 
 .step-plain {
-    padding: 0 0 60px 0;
+    padding: 0 0 44px 0;
     margin-bottom: var(--sub-section-gap);
     scroll-margin-top: 100px; /* Match the sticky top offset */
 }
@@ -1289,12 +1293,7 @@ section {
 /* Showcase Styling - Full Width Theme */
 .team-showcase {
     background-color: #ffffff;
-    max-width: var(--max-width);
-    width: 100%;
-    padding: 0 var(--side-padding) var(--section-gap) var(--side-padding);
-    display: flex;
-    gap: var(--column-gap);
-    align-items: flex-start;
+    display: contents; /* Standardized to Grid in section */
 }
 
 .showcase-left {
@@ -1318,23 +1317,23 @@ section {
 }
 
 .showcase-step h4 {
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: 1.15rem;
+    font-weight: 700;
     margin: 0;
-    color: var(--text-secondary);
-    transition: color 0.3s ease;
+    color: #000000;
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
 .showcase-step.active h4 {
-    color: var(--google-blue);
+    color: #000000; /* Flat black even when active */
 }
 
 .showcase-step .step-desc {
-    font-size: 1.1rem;
-    color: #5f6368;
+    font-size: 1.15rem; /* Same as heading */
+    font-weight: 400; /* Differentiate by weight */
+    color: #000000;
     line-height: 1.6;
     max-width: 450px;
     overflow: hidden;
@@ -1346,7 +1345,7 @@ section {
 .showcase-step.active .step-desc {
     max-height: 150px;
     opacity: 1;
-    margin-top: 12px;
+    margin-top: 8px;
 }
 
 .showcase-right {
@@ -1635,7 +1634,7 @@ section {
 
 /* Footer */
 .footer {
-    padding: var(--section-gap) 20px 60px;
+    padding: 60px 20px 60px;
     background: #fff;
     text-align: center;
 }
@@ -1816,7 +1815,7 @@ section {
 
 /* Good Luck Section Simplified */
 .good-luck-section {
-    padding: var(--sub-section-gap) 0 var(--section-gap);
+    padding: 0 0 var(--section-gap);
     text-align: center;
 }
 
