@@ -79,7 +79,46 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 4. Log Scroll Depth (Optional for analytics)
+    // 5. Image Lightbox Modal
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImg');
+    const closeBtn = document.querySelector('.close-modal');
+
+    // Select all screenshots (step placeholders and team showcase images)
+    const allImages = document.querySelectorAll('.step-img-placeholder, .showcase-img');
+
+    allImages.forEach(img => {
+        img.addEventListener('click', () => {
+            // Special check for showcase images: only open if they are active
+            if (img.classList.contains('showcase-img') && !img.classList.contains('active')) return;
+
+            modal.style.display = 'flex';
+            setTimeout(() => modal.classList.add('active'), 10);
+            modalImg.src = img.src;
+            document.body.style.overflow = 'hidden'; // Prevent scroll
+        });
+    });
+
+    const closeModal = () => {
+        modal.classList.remove('active');
+        setTimeout(() => {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }, 300);
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+
+    // Escape button support
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
     console.log('Solution Challenge Onboarding Site Initialized');
 });
 
@@ -112,8 +151,11 @@ function copyToClipboard(text, btn) {
  * @param {HTMLElement} btn - The container that triggered the copy
  */
 function showCopySuccess(btn) {
-    // 1. Specialized feedback for the High-End Cards (Dark & Light)
-    if (btn && (btn.classList.contains('referral-card-dark') || btn.classList.contains('referral-card-light'))) {
+    // 1. Specialized feedback for the High-End Cards (Dark, Light, Horizontal & Compact)
+    if (btn && (btn.classList.contains('referral-card-dark') ||
+        btn.classList.contains('referral-card-light') ||
+        btn.classList.contains('referral-card-horizontal') ||
+        btn.classList.contains('referral-card-compact'))) {
         const isLight = btn.classList.contains('referral-card-light');
         const originalBorder = btn.style.borderColor;
         btn.style.borderColor = '#34A853';
@@ -159,7 +201,7 @@ function showCopySuccess(btn) {
 function switchShowcase(index) {
     const steps = document.querySelectorAll('.showcase-step');
     const images = document.querySelectorAll('.showcase-img');
-    
+
     steps.forEach((step, i) => {
         if (index === i) {
             step.classList.add('active');
