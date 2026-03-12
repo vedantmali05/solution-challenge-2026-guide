@@ -48,14 +48,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const stickyCta = document.getElementById('stickyCta');
     const heroSection = document.querySelector('.hero');
 
-    window.addEventListener('scroll', () => {
-        const heroBottom = heroSection.offsetTop + heroSection.offsetHeight;
-        if (window.scrollY > heroBottom + 50) {
-            stickyCta.classList.add('visible');
-        } else {
-            stickyCta.classList.remove('visible');
-        }
-    });
+    if (stickyCta && heroSection) {
+        window.addEventListener('scroll', () => {
+            const heroBottom = heroSection.offsetTop + heroSection.offsetHeight;
+            if (window.scrollY > heroBottom + 50) {
+                stickyCta.classList.add('visible');
+            } else {
+                stickyCta.classList.remove('visible');
+            }
+        });
+    }
 
     // 3. Smooth Anchor Scrolling + Immediate Highlighting
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -107,17 +109,71 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 300);
     };
 
-    closeBtn.addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal();
-    });
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (modal) {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+    }
 
     // Escape button support
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('active')) {
+        if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
             closeModal();
         }
     });
+
+    // 6. Registration Deadline Countdown
+    const countdownTarget = new Date('2026-04-15T21:02:00+05:30').getTime();
+    
+    const daysSeg = document.getElementById('timer-days-segment');
+    const dayDivider = document.getElementById('divider-days');
+    const secSeg = document.getElementById('timer-sec-segment');
+    const secDivider = document.getElementById('divider-sec');
+    
+    const dVal = document.getElementById('days-val');
+    const hVal = document.getElementById('hours-val');
+    const mVal = document.getElementById('min-val');
+    const sVal = document.getElementById('sec-val');
+
+    function updateTimer() {
+        const now = new Date().getTime();
+        const distance = countdownTarget - now;
+
+        if (distance < 0) {
+            if (hVal) hVal.parentElement.parentElement.innerHTML = '<span class="deadline-label" style="color:#5F6368">Registration Closed</span>';
+            return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        // Logic: Hide DD if 0, hide SS if more than 0 days are remaining
+        if (days > 0) {
+            if (daysSeg) daysSeg.style.display = 'flex';
+            if (dayDivider) dayDivider.style.display = 'block';
+            if (secSeg) secSeg.style.display = 'none';
+            if (secDivider) secDivider.style.display = 'none';
+            
+            if (dVal) dVal.innerText = days.toString().padStart(2, '0');
+        } else {
+            if (daysSeg) daysSeg.style.display = 'none';
+            if (dayDivider) dayDivider.style.display = 'none';
+            if (secSeg) secSeg.style.display = 'flex';
+            if (secDivider) secDivider.style.display = 'block';
+        }
+
+        if (hVal) hVal.innerText = hours.toString().padStart(2, '0');
+        if (mVal) mVal.innerText = minutes.toString().padStart(2, '0');
+        if (sVal) sVal.innerText = seconds.toString().padStart(2, '0');
+    }
+
+    if (dVal) {
+        updateTimer();
+        setInterval(updateTimer, 1000);
+    }
 
     console.log('Solution Challenge Onboarding Site Initialized');
 });
@@ -151,28 +207,19 @@ function copyToClipboard(text, btn) {
  * @param {HTMLElement} btn - The container that triggered the copy
  */
 function showCopySuccess(btn) {
-    // 1. Specialized feedback for the High-End Cards (Dark, Light, Horizontal & Compact)
-    if (btn && (btn.classList.contains('referral-card-dark') ||
+    // 1. Specialized feedback for Pills and High-End Cards
+    if (btn && (btn.classList.contains('copy-pill') ||
+        btn.classList.contains('referral-card-dark') ||
         btn.classList.contains('referral-card-light') ||
         btn.classList.contains('referral-card-horizontal') ||
         btn.classList.contains('referral-card-compact'))) {
-        const isLight = btn.classList.contains('referral-card-light');
-        const originalBorder = btn.style.borderColor;
-        btn.style.borderColor = '#34A853';
+        
         btn.classList.add('is-copied');
 
-        const hint = btn.querySelector('.card-hint');
-        const originalHintText = hint.innerText;
-        hint.innerText = 'copied to clipboard!';
-        hint.style.color = '#34A853';
-
         setTimeout(() => {
-            btn.style.borderColor = originalBorder;
             btn.classList.remove('is-copied');
-            hint.innerText = originalHintText;
-            hint.style.color = '';
         }, 2000);
-        return; // Skip standard button feedback
+        return; 
     }
 
     // 2. Feedback for legacy/standard buttons
@@ -205,10 +252,10 @@ function switchShowcase(index) {
     steps.forEach((step, i) => {
         if (index === i) {
             step.classList.add('active');
-            images[i].classList.add('active');
+            if (images[i]) images[i].classList.add('active');
         } else {
             step.classList.remove('active');
-            images[i].classList.remove('active');
+            if (images[i]) images[i].classList.remove('active');
         }
     });
 }

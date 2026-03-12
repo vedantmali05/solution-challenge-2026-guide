@@ -45,9 +45,15 @@
     /* Spacing System */
     --section-gap: 100px;
     --sub-section-gap: 32px;
-    --side-padding: 40px;
-    --left-col-width: 340px;
-    --column-gap: 80px;
+    --side-padding: clamp(20px, 5vw, 40px);
+    --left-col-width: min(340px, 100%);
+    --column-gap: clamp(32px, 8vw, 80px);
+
+    /* Typography Scale - Consolidated to 4 sizes */
+    --fs-sm: 0.85rem;
+    --fs-base: 1.1rem;
+    --fs-lg: 1.85rem;
+    --fs-xl: clamp(2.2rem, 8vw, 4.5rem);
 }
 
 * {
@@ -58,15 +64,25 @@
 
 html {
     scroll-behavior: smooth;
+    max-width: 100%;
 }
 
 body {
     font-family: 'Outfit', 'Google Sans', Roboto, Arial, sans-serif;
+    font-size: var(--fs-base);
     background-color: var(--bg-light);
     color: var(--text-primary);
     line-height: 1.6;
-    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden; /* Prevent horizontal scroll without clipping content invisibly */
 }
+
+img, video {
+    max-width: 100%;
+}
+
 
 /* Typography Enhancements */
 h1, h2, h3 {
@@ -88,15 +104,16 @@ section {
 
 /* Steps Navigation */
 /* Onboarding Layout Refinement */
-.onboarding-flex-container {
-    display: contents; /* Grid logic handled by container */
+.onboarding-flex-nav {
+    position: sticky;
+    top: 40px;
+    align-self: start;
+    z-index: 100;
 }
 
 .steps-nav-vertical {
-    position: sticky;
-    top: 100px;
-    flex: 0 0 280px;
-    z-index: 10;
+    width: 100%;
+    max-width: 280px;
 }
 
 .steps-nav {
@@ -114,13 +131,31 @@ section {
     flex: 1;
 }
 
+.nav-extra-logo {
+    margin-top: 100px; /* Further increased spacing */
+    padding: 0 20px;
+    opacity: 1; /* Never white blur/fade */
+}
+
+.side-nav-logo {
+    width: 140px;
+    height: auto;
+    object-fit: contain;
+}
+
+@media (max-width: 992px) {
+    .nav-extra-logo {
+        display: none; /* Hide below navigation on mobile to save space */
+    }
+}
+
 .step-nav-item {
     padding: 12px 20px;
     border-radius: 12px;
     text-decoration: none;
     color: #5f6368; /* Subtle grey for inactive */
     font-weight: 400;
-    font-size: 1.05rem;
+    font-size: var(--fs-base);
     transition: all 0.2s ease;
     border: none;
     display: flex;
@@ -134,12 +169,12 @@ section {
     opacity: 0.6;
     margin-right: 8px;
     font-weight: 700;
-    font-size: 0.9rem;
+    font-size: var(--fs-sm);
 }
 
 .nav-step-time {
     margin-left: auto;
-    font-size: 0.8rem;
+    font-size: var(--fs-sm);
     opacity: 0.5;
     font-weight: 500;
 }
@@ -172,8 +207,44 @@ section {
     }
     .step-nav-item {
         padding: 8px 16px;
-        font-size: 0.85rem;
+        font-size: var(--fs-sm);
         white-space: nowrap;
+    }
+}
+
+.top-logo-bar {
+    width: 100%;
+    margin: 0 auto;
+    padding: 16px var(--side-padding);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.top-logo-bar.theme-dark {
+    background: #202124;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.top-bar-logo {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+    transition: var(--transition);
+}
+
+.top-bar-logo:hover {
+    transform: translateY(-1px);
+    opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+    .top-logo-bar {
+        padding: 12px var(--side-padding);
+    }
+    .top-bar-logo {
+        height: 24px;
     }
 }
 
@@ -222,23 +293,100 @@ section {
     cursor: pointer;
     position: relative;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    min-width: 260px;
+    min-width: min(260px, 100%);
+    width: fit-content; /* Changed from 100% */
     user-select: none;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
 }
 
 .secondary-info-card {
-    background: white;
-    padding: 16px 24px;
+    background: #ffffff;
+    padding: 16px 28px;
     border-radius: 12px;
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.05); /* Very subtle border */
     display: flex;
     align-items: center;
     gap: 16px;
-    text-align: left;
-    max-width: 380px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    min-width: min(280px, 100%);
+    transition: var(--transition);
 }
+
+/* Registration Deadline Card */
+.registration-deadline-card {
+    background: linear-gradient(135deg, #ffffff 0%, #fffcfc 100%);
+    padding: 16px 24px;
+    border-radius: 12px;
+    border: 1px solid rgba(234, 67, 53, 0.15);
+    box-shadow: 0 4px 12px rgba(234, 67, 53, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: min(280px, 100%);
+    transition: var(--transition);
+    text-align: center;
+}
+
+.registration-deadline-card:hover {
+    box-shadow: 0 6px 16px rgba(234, 67, 53, 0.1);
+    transform: translateY(-2px);
+    border-color: rgba(234, 67, 53, 0.25);
+}
+
+.deadline-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--google-red);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+}
+
+.deadline-time-text {
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-bottom: 10px;
+    opacity: 0.8;
+}
+
+.timer-display {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'Outfit', sans-serif;
+}
+
+.timer-segment {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 44px;
+}
+
+.segment-value {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1;
+}
+
+.segment-label {
+    font-size: 8px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+.timer-divider {
+    font-size: 18px;
+    font-weight: 700;
+    color: #DADCE0;
+    margin-top: -12px;
+}
+/* Registration Countdown */
 
 .info-icon-circle {
     width: 36px;
@@ -251,7 +399,7 @@ section {
     align-items: center;
     justify-content: center;
     font-weight: 700;
-    font-size: 1.2rem;
+    font-size: var(--fs-base);
     font-family: 'Outfit', sans-serif;
 }
 
@@ -260,7 +408,7 @@ section {
 }
 
 .info-text {
-    font-size: 0.9rem;
+    font-size: var(--fs-base);
     color: #3C4043;
     line-height: 1.4;
     font-weight: 500;
@@ -269,7 +417,7 @@ section {
 
 .info-subtext {
     display: block;
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
     color: var(--google-blue);
     font-weight: 600;
     margin-top: 2px;
@@ -302,7 +450,7 @@ section {
 
 .card-label {
     color: rgba(255, 255, 255, 0.7);
-    font-size: 0.8rem;
+    font-size: var(--fs-sm);
     font-weight: 500;
     margin-bottom: 2px;
     letter-spacing: 0.02em;
@@ -310,7 +458,7 @@ section {
 
 .card-code {
     color: var(--google-blue); /* Default: blue */
-    font-size: 2.2rem;
+    font-size: var(--fs-lg);
     font-weight: 800;
     line-height: 1.2;
     margin: 4px 0;
@@ -329,7 +477,7 @@ section {
 
 .card-hint {
     color: rgba(255, 255, 255, 0.5);
-    font-size: 0.75rem;
+    font-size: var(--fs-sm);
     font-weight: 400;
     text-transform: lowercase;
 }
@@ -337,7 +485,7 @@ section {
 /* Light Referral Card for Step 3 */
 .referral-card-light {
     background: #ffffff;
-    padding: 24px 40px;
+    padding: 16px 20px;
     border-radius: 16px;
     border: 2px dashed rgba(66, 133, 244, 0.3);
     text-align: center;
@@ -345,7 +493,7 @@ section {
     position: relative;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     width: 100%;
-    max-width: 320px;
+    max-width: min(320px, 100%);
     user-select: none;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
 }
@@ -358,13 +506,13 @@ section {
 
 .referral-card-light .card-label {
     color: #5f6368;
-    font-size: 0.9rem;
+    font-size: var(--fs-sm);
     font-weight: 500;
     margin-bottom: 4px;
 }
 
 .referral-card-light .card-code {
-    font-size: 3.2rem;
+    font-size: clamp(2rem, 6vw, 2.8rem); /* Reduced to prevent overflow */
     font-weight: 800;
     color: var(--google-blue);
     margin: 8px 0;
@@ -372,7 +520,7 @@ section {
 
 .referral-card-light .card-hint {
     color: #70757a;
-    font-size: 0.8rem;
+    font-size: var(--fs-sm);
 }
 
 .referral-card-light.is-copied .card-code {
@@ -405,19 +553,19 @@ section {
 
 .referral-card-compact .card-label {
     color: #5f6368;
-    font-size: 0.75rem;
+    font-size: var(--fs-sm);
     margin-bottom: 2px;
 }
 
 .referral-card-compact .card-code {
-    font-size: 1.4rem;
+    font-size: var(--fs-base);
     font-weight: 700;
     color: var(--google-blue);
     margin: 0;
 }
 
 .referral-card-compact .card-hint {
-    font-size: 0.65rem;
+    font-size: var(--fs-sm);
     color: #9aa0a6;
 }
 
@@ -433,7 +581,8 @@ section {
     border: 1.5px dashed rgba(66, 133, 244, 0.3);
     display: inline-flex;
     align-items: center;
-    gap: 16px;
+    flex-wrap: wrap; /* Added to prevent horizontal overflow */
+    gap: 12px;
     cursor: pointer;
     position: relative;
     transition: all 0.2s ease;
@@ -441,6 +590,7 @@ section {
     box-shadow: 0 3px 8px rgba(0, 0, 0, 0.02);
     margin-top: 8px;
     overflow: hidden;
+    max-width: 100%;
 }
 
 .referral-card-horizontal:hover {
@@ -461,13 +611,13 @@ section {
 
 .referral-card-horizontal .card-label {
     color: #5f6368;
-    font-size: 0.8rem;
+    font-size: var(--fs-sm);
     font-weight: 500;
     margin: 0;
 }
 
 .referral-card-horizontal .card-code {
-    font-size: 1.2rem;
+    font-size: var(--fs-base);
     font-weight: 700;
     color: var(--google-blue);
     letter-spacing: 0.5px;
@@ -477,7 +627,7 @@ section {
 }
 
 .referral-card-horizontal .card-hint {
-    font-size: 0.7rem;
+    font-size: var(--fs-sm);
     color: #9aa0a6;
     margin: 0;
 }
@@ -501,7 +651,7 @@ section {
     color: #3c4043;
     border-radius: 4px;
     text-decoration: none;
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
     font-weight: 500;
     margin-left: 8px;
     border: 1px solid rgba(0,0,0,0.1);
@@ -575,7 +725,7 @@ section {
 
 .details-content {
     padding: 4px 0 12px 20px;
-    font-size: 0.95rem;
+    font-size: var(--fs-base);
     color: #5f6368;
     line-height: 1.5;
 }
@@ -593,15 +743,30 @@ section {
 
 
 @media (max-width: 768px) {
+    .web-video {
+        display: none;
+    }
+    .mobile-video {
+        display: block;
+    }
     .hero-cta-floating {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
         margin-top: -30px;
     }
     .card-code {
-        font-size: 1.8rem;
+        font-size: var(--fs-lg);
     }
     .referral-card-dark {
         padding: 12px 24px;
-        min-width: 220px;
+        width: 100%;
+        max-width: 400px;
+    }
+    .secondary-info-card {
+        max-width: 400px;
+        width: 100%;
+        padding: 12px 20px;
     }
 }
 
@@ -619,7 +784,7 @@ section {
 /* Base Grid System */
 .onboarding-grid, .team-grid {
     display: grid;
-    grid-template-columns: var(--left-col-width) 1fr;
+    grid-template-columns: var(--left-col-width) minmax(0, 1fr);
     gap: var(--column-gap);
     max-width: var(--max-width);
     width: 100%;
@@ -628,7 +793,7 @@ section {
 }
 
 .overview-title {
-    font-size: 4.2rem;
+    font-size: var(--fs-xl);
     line-height: 1.05;
     color: #202124;
     font-weight: 500;
@@ -639,7 +804,7 @@ section {
 
 
 .overview-right p {
-    font-size: 1.4rem;
+    font-size: var(--fs-base);
     line-height: 1.5;
     color: #202124;
     margin-bottom: 22px;
@@ -694,7 +859,7 @@ section {
     text-decoration: none;
     border: 2px solid var(--google-blue);
     transition: all 0.2s ease;
-    font-size: 1rem;
+    font-size: var(--fs-base);
     margin-top: 16px;
 }
 
@@ -714,7 +879,7 @@ section {
     font-weight: 600;
     text-decoration: none;
     transition: all 0.3s ease;
-    font-size: 1rem;
+    font-size: var(--fs-base);
     margin-top: 20px;
     box-shadow: 0 4px 15px rgba(66, 133, 244, 0.3);
 }
@@ -733,10 +898,10 @@ section {
 
 @media (max-width: 1024px) {
     .overview-title {
-        font-size: 3.5rem;
+        font-size: var(--fs-xl);
     }
     .overview-right p {
-        font-size: 1.25rem;
+        font-size: var(--fs-base);
     }
     .overview-container {
         gap: 40px;
@@ -749,7 +914,7 @@ section {
         gap: 40px;
     }
     .overview-title {
-        font-size: 3rem;
+        font-size: var(--fs-xl);
     }
     .landing-overview {
         padding: 60px 24px;
@@ -774,14 +939,14 @@ section {
 }
 
 .hero h1 {
-    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-size: var(--fs-xl);
     margin-bottom: 1rem;
     line-height: 1.1;
     text-align: left;
 }
 
 .hero .subtitle {
-    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-size: var(--fs-base);
     margin-bottom: 2rem;
     max-width: 500px;
     text-align: left;
@@ -816,7 +981,8 @@ section {
 }
 
 .main-logo {
-    width: 320px !important;
+    width: min(320px, 100%) !important;
+    height: auto;
     filter: drop-shadow(0 10px 20px rgba(66, 133, 244, 0.2));
 }
 
@@ -854,7 +1020,7 @@ section {
 .copy-btn-hero {
     margin: 0 0 12px 0 !important;
     padding: 14px 24px;
-    font-size: 1.1rem;
+    font-size: var(--fs-base);
     background: var(--primary-blue);
     color: white;
     border-color: var(--primary-blue);
@@ -867,7 +1033,7 @@ section {
 .red-instruction {
     color: var(--primary-red);
     font-weight: 600;
-    font-size: 1rem;
+    font-size: var(--fs-base);
     margin-top: 8px;
 }
 
@@ -886,8 +1052,9 @@ section {
     font-weight: 600;
     text-decoration: none;
     transition: var(--transition);
-    font-size: 1.1rem;
-    white-space: nowrap;
+    font-size: var(--fs-base);
+    white-space: normal;
+    word-break: break-word;
 }
 
 .secondary-btn {
@@ -899,8 +1066,9 @@ section {
     text-decoration: none;
     border: 2px solid var(--bg-blue);
     transition: var(--transition);
-    font-size: 1.1rem;
-    white-space: nowrap;
+    font-size: var(--fs-base);
+    white-space: normal;
+    word-break: break-word;
 }
 
 .secondary-btn:hover {
@@ -922,7 +1090,7 @@ section {
 }
 
 .why-this-title {
-    font-size: 2rem;
+    font-size: var(--fs-lg);
     margin-bottom: 24px;
 }
 
@@ -962,7 +1130,7 @@ section {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.8rem;
+    font-size: var(--fs-sm);
     flex-shrink: 0;
 }
 
@@ -983,6 +1151,9 @@ section {
     border-radius: 16px;
     counter-increment: step-counter;
     transition: all 0.2s ease;
+    box-sizing: border-box;
+    width: 100%;
+    overflow: hidden; /* Prevent internal content from leaking */
 }
 
 .step-list > li:hover {
@@ -1004,7 +1175,7 @@ section {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
     font-weight: 700;
 }
 
@@ -1034,6 +1205,15 @@ section {
     border-radius: 16px;
     counter-increment: step-counter-blue;
     transition: all 0.2s ease;
+    box-sizing: border-box;
+    width: 100%;
+    overflow: hidden; /* Prevent internal content from leaking */
+}
+
+@media (max-width: 600px) {
+    .step-list-blue > li, .step-list > li {
+        padding: 16px 16px 16px 48px; /* Reduced padding on very small screens */
+    }
 }
 
 .step-list-blue > li:hover {
@@ -1055,8 +1235,13 @@ section {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
     font-weight: 700;
+}
+
+.red-hint {
+    color: var(--google-red);
+    font-weight: 500;
 }
 
 /* Flex step for saving space */
@@ -1070,21 +1255,28 @@ section {
 /* Horizontal layout for text + image */
 .flex-step-content {
     display: flex;
+    flex-wrap: nowrap; /* Force side-by-side on desktop */
     gap: 40px;
-    align-items: flex-start; /* Default to start for top alignment */
+    align-items: flex-start;
+    width: 100%;
 }
 
 .flex-text-side {
-    flex: 1;
+    flex: 1; /* Allow text to grow and fill all available space */
+    min-width: 0;
 }
 
 .flex-img-side {
-    flex: 0 0 auto;
+    flex: 0 0 auto; /* Visuals take only the space they need */
+    min-width: fit-content;
+    max-width: 45%; /* Prevent visuals from taking over too much room */
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
+    align-items: flex-end; /* Right align on Desktop as requested */
     justify-content: flex-start;
+    text-align: right;
 }
+
 
 .flex-img-side img {
     margin: 0 !important; /* Overriding default step-img margins */
@@ -1109,8 +1301,9 @@ section {
     text-decoration: none;
     border: 1.5px solid var(--google-blue);
     transition: all 0.2s ease;
-    font-size: 0.85rem;
-    white-space: nowrap;
+    font-size: var(--fs-sm);
+    white-space: normal;
+    word-break: break-word;
 }
 
 .btn-compact-blue:hover {
@@ -1126,13 +1319,13 @@ section {
 }
 
 .sub-step-list li {
-    font-size: 0.95rem;
+    font-size: var(--fs-base);
 }
 
 .sub-step-list li::before {
     content: "•";
     color: var(--google-blue);
-    font-size: 1.5rem;
+    font-size: var(--fs-base);
     line-height: 0;
     margin-right: 12px;
 }
@@ -1140,7 +1333,7 @@ section {
 .sub-pill {
     background: var(--google-blue);
     color: white;
-    font-size: 0.75rem;
+    font-size: var(--fs-sm);
     font-weight: 700;
     padding: 2px 8px;
     border-radius: 6px;
@@ -1149,8 +1342,10 @@ section {
 }
 
 .step-img-placeholder {
+    max-width: 100%;
     width: 140px;
-    height: 140px;
+    height: auto;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
     margin: 8px 0;
     border-radius: 12px;
@@ -1160,6 +1355,7 @@ section {
     display: block;
     cursor: zoom-in;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+    filter: none !important; /* Never blur */
 }
 
 .step-img-placeholder:hover {
@@ -1204,7 +1400,7 @@ section {
     top: 25px;
     right: 35px;
     color: #f1f1f1;
-    font-size: 40px;
+    font-size: var(--fs-xl);
     font-weight: bold;
     cursor: pointer;
     transition: 0.3s;
@@ -1246,7 +1442,7 @@ section {
 }
 
 .step-plain-title {
-    font-size: 2rem;
+    font-size: var(--fs-lg);
     color: #202124;
     font-weight: 500;
     margin: 0 0 16px 0; /* Explicitly zero out top margin */
@@ -1257,7 +1453,7 @@ section {
 }
 
 .step-time {
-    font-size: 0.9rem;
+    font-size: var(--fs-sm);
     font-weight: 600;
     color: var(--google-blue);
     background: var(--bg-blue);
@@ -1267,7 +1463,7 @@ section {
 }
 
 .step-plain-text {
-    font-size: 1.2rem;
+    font-size: var(--fs-base);
     line-height: 1.6;
     color: #3c4043;
     max-width: 800px;
@@ -1317,7 +1513,7 @@ section {
 }
 
 .showcase-step h4 {
-    font-size: 1.15rem;
+    font-size: var(--fs-base);
     font-weight: 700;
     margin: 0;
     color: #000000;
@@ -1331,7 +1527,7 @@ section {
 }
 
 .showcase-step .step-desc {
-    font-size: 1.15rem; /* Same as heading */
+    font-size: var(--fs-base); /* Same as heading */
     font-weight: 400; /* Differentiate by weight */
     color: #000000;
     line-height: 1.6;
@@ -1375,6 +1571,7 @@ section {
     transition: opacity 0.5s ease;
     transform: none; /* Removed scaling to avoid any chance of crop */
     cursor: zoom-in;
+    filter: none !important; /* Never blur */
 }
 
 .showcase-img.active {
@@ -1403,21 +1600,17 @@ section {
     box-shadow: 0 10px 20px rgba(66, 133, 244, 0.2);
 }
 
-.badge {
-    font-size: 0.75rem;
-    padding: 2px 8px;
-    border-radius: 4px;
-    background: #e8f0fe;
-    color: var(--google-blue);
-    margin-left: 10px;
-    vertical-align: middle;
-    font-weight: 600;
-    text-transform: uppercase;
+.showcase-step.showcase-member-step.active {
+    border-left: 2px solid var(--google-green);
+    background: rgba(52, 168, 83, 0.04);
 }
 
-.badge.member {
-    background: #e6f4ea;
+.member-highlight {
+    display: block;
+    margin-top: 12px;
+    font-weight: 600;
     color: var(--google-green);
+    font-size: var(--fs-sm);
 }
 
 @media (max-width: 992px) {
@@ -1433,7 +1626,7 @@ section {
 
 .referral-label {
     text-transform: uppercase;
-    font-size: 0.8rem;
+    font-size: var(--fs-sm);
     letter-spacing: 0.1em;
     font-weight: 700;
     color: var(--text-secondary);
@@ -1441,7 +1634,7 @@ section {
 }
 
 .referral-code-display {
-    font-size: 3rem;
+    font-size: var(--fs-xl);
     font-family: 'Courier New', Courier, monospace;
     font-weight: 900;
     color: var(--primary-dark);
@@ -1471,7 +1664,7 @@ section {
 
 .copy-success {
     color: var(--accent-green);
-    font-size: 0.9rem;
+    font-size: var(--fs-sm);
     margin-top: 8px;
     font-weight: 600;
     display: none;
@@ -1522,12 +1715,12 @@ section {
     align-items: center;
     justify-content: center;
     margin: 0 auto 20px;
-    font-size: 1.5rem;
+    font-size: var(--fs-lg);
 }
 
 .benefit-card h3 {
     margin-bottom: 12px;
-    font-size: 1.25rem;
+    font-size: var(--fs-base);
 }
 
 /* Hackathon Timeline */
@@ -1590,7 +1783,7 @@ section {
 
 
 .timeline-content h3 {
-    font-size: 1.2rem;
+    font-size: var(--fs-base);
     margin-bottom: 4px;
 }
 
@@ -1611,13 +1804,13 @@ section {
 
 .final-cta h2 {
     color: white;
-    font-size: 3rem;
+    font-size: var(--fs-xl);
     margin-bottom: 1rem;
 }
 
 .final-cta p {
     color: rgba(255, 255, 255, 0.9);
-    font-size: 1.2rem;
+    font-size: var(--fs-base);
     margin-bottom: 2.5rem;
 }
 
@@ -1634,55 +1827,222 @@ section {
 
 /* Footer */
 .footer {
-    padding: 60px 20px 60px;
-    background: #fff;
-    text-align: center;
+    padding: 80px var(--side-padding);
+    background: #1a1b1e;
+    color: rgba(255, 255, 255, 0.7);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1.8fr;
+    grid-template-areas: 
+        "left right"
+        "credit right";
+    gap: 24px 60px; 
+    align-items: start;
+    align-content: start;
+}
+
+.footer-left {
+    grid-area: left;
+    text-align: left;
+}
+
+.footer-right {
+    grid-area: right;
+}
+
+.footer-credits {
+    grid-area: credit;
 }
 
 .footer-logos {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
-    gap: 40px;
-    margin-bottom: 30px;
+    gap: 32px;
+    margin-bottom: 24px;
     flex-wrap: wrap;
 }
 
 .footer-logo {
-    height: 40px;
+    height: 36px;
     width: auto;
-    opacity: 0.8;
+    opacity: 1;
     transition: var(--transition);
     object-fit: contain;
+    filter: none;
 }
 
 .footer-logo:hover {
-    opacity: 1;
+    transform: translateY(-2px);
 }
 
 .footer-text {
-    max-width: 600px;
-    margin: 0 auto;
-    font-size: 0.9rem;
-    color: var(--text-secondary);
+    font-size: var(--fs-sm);
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.footer-credits {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    background: rgba(0, 0, 0, 0.15); /* Dark pill background only */
+    border-radius: 100px;
+    border: none;
+    cursor: default;
+    pointer-events: none;
+}
+
+.footer-credits strong {
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 700;
+}
+
+/* Contact Us Section on Right */
+.footer-right {
+    text-align: left;
+    padding-top: 0; /* Aligned with top of logos */
+}
+
+.contact-title {
+    font-size: var(--fs-lg);
+    line-height: 36px; /* Matches logo height */
+    color: white;
+    margin-bottom: 24px; /* Matches logos margin-bottom to align labels with body text */
+    font-weight: 500;
+}
+
+.contact-methods {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+}
+
+.contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-label {
+    font-size: var(--fs-base);
+    font-weight: 400;
+    color: white;
+    margin: 0;
+}
+
+.copy-pill {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    overflow: hidden;
+}
+
+.copy-pill:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.icon-wrapper {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.check-icon {
+    display: none;
+    position: absolute;
+}
+
+.copy-pill.is-copied .copy-icon {
+    display: none;
+}
+
+.copy-pill.is-copied .check-icon {
+    display: block;
+    animation: scaleCheck 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes scaleCheck {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.copy-text {
+    font-family: 'Outfit', sans-serif;
+    font-size: var(--fs-sm);
+    color: white;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-right: 12px;
+}
+
+.copy-icon {
+    flex-shrink: 0;
+    opacity: 0.6;
+}
+
+.contact-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    width: fit-content;
+    white-space: normal;
+    word-break: break-word;
+    max-width: 100%;
+}
+
+.contact-action-btn.red { color: var(--google-red); }
+.contact-action-btn.green { color: var(--google-green); }
+
+.contact-action-btn:hover {
+    transform: translateX(5px);
+    opacity: 0.8;
 }
 
 /* Google Yellow Button */
 .btn-yellow-solid {
     display: inline-flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 12px;
     background-color: var(--google-yellow);
     color: #202124;
-    padding: 12px 28px;
+    padding: 12px 24px;
     border-radius: 50px;
     font-weight: 600;
     text-decoration: none;
     transition: all 0.3s ease;
     border: none;
-    font-size: 1.1rem;
+    font-size: var(--fs-base);
     box-shadow: 0 4px 12px rgba(251, 188, 4, 0.2);
-    white-space: nowrap;
+    white-space: normal;
+    word-break: break-word;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 .btn-yellow-solid:hover {
@@ -1727,92 +2087,6 @@ section {
     background-color: #d32f2f;
 }
 
-
-
-@media (max-width: 992px) {
-    .hero-container {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 40px;
-    }
-    
-    .hero-left {
-        order: -1;
-    }
-    
-    .hero-right {
-        align-items: center;
-    }
-    
-    .hero h1, .hero .subtitle, .hero-cta-box {
-        text-align: center;
-    }
-    
-    .btn-group {
-        justify-content: center;
-    }
-
-    .splash-1 { width: 240px; }
-    .splash-2 { width: 180px; }
-    .splash-3 { width: 160px; }
-}
-
-@media (max-width: 992px) {
-    .onboarding-flex-container {
-        flex-direction: column;
-        padding: 0 20px;
-    }
-
-    .steps-nav-vertical {
-        position: static;
-        width: 100%;
-        flex: none;
-        margin-bottom: 40px;
-    }
-
-    .steps-nav {
-        flex-direction: row;
-        overflow-x: auto;
-        padding: 8px;
-        white-space: nowrap;
-        background: #f8f9fa;
-        border-radius: 16px;
-    }
-
-    .step-nav-item {
-        min-width: auto;
-        padding: 10px 16px;
-    }
-}
-
-@media (max-width: 600px) {
-    section {
-        padding: 60px 20px;
-    }
-    
-    .hero h1 {
-        font-size: 2.8rem;
-    }
-    
-    .btn-group {
-        flex-direction: column;
-        width: 100%;
-    }
-    
-    .primary-btn, .secondary-btn {
-        width: 100%;
-        text-align: center;
-    }
-    
-    .why-this-page {
-        padding: 40px 24px;
-    }
-    
-    .final-cta h2 {
-        font-size: 2.2rem;
-    }
-}
-
 /* Good Luck Section Simplified */
 .good-luck-section {
     padding: 0 0 var(--section-gap);
@@ -1836,27 +2110,278 @@ section {
 }
 
 .good-luck-text {
-    font-size: 5rem;
+    font-size: var(--fs-xl);
     font-weight: 600;
     color: var(--google-blue);
     margin: 0;
-    white-space: nowrap;
+    white-space: normal;
+    word-break: break-word;
     letter-spacing: -0.02em;
 }
 
+/* =========================================================================
+   RESPONSIVE DESIGN SYSTEM
+   ========================================================================= */
+
+@media (max-width: 992px) {
+    /* Ensure section doesn't center-align with potential sub-pixel gaps */
+    section {
+        display: block !important;
+        width: 100% !important;
+    }
+
+    /* Structural Grids Reset */
+    .onboarding-grid, .team-grid {
+        display: block !important; /* Stack columns as blocks for better stability */
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Apply padding to individual content containers */
+    .overview-left, .overview-right, .steps-cards-container, 
+    .showcase-left, .showcase-right, .team-formation-section p {
+        padding-left: var(--side-padding);
+        padding-right: var(--side-padding);
+    }
+
+    .onboarding-flex-nav {
+        position: sticky !important;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 500;
+        background: #f8f9fa; /* Match nav background to hide any sub-pixel gaps */
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    .steps-nav-vertical {
+        position: static;
+        width: 100%;
+        max-width: none;
+        margin-bottom: 24px;
+        padding: 0;
+    }
+
+    .steps-nav {
+        display: flex; /* Ensure it stays flex for horizontal scrolling */
+        flex-direction: row;
+        width: 100% !important; /* Force true full width */
+        min-width: 100% !important;
+        overflow-x: auto;
+        padding: 8px var(--side-padding);
+        white-space: nowrap;
+        background: #f8f9fa;
+        border-radius: 0;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        border-top: 1px solid rgba(0,0,0,0.05);
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .steps-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Adjust step cards to fit and add space for numbers */
+    .step-list-blue > li, .step-list > li {
+        width: 100%;
+        box-sizing: border-box;
+        padding-left: 64px !important; /* Increased space for step numbers */
+    }
+
+    /* Cards Layout */
+    .flex-step-content {
+        flex-direction: column;
+        flex-wrap: wrap;
+        gap: 24px;
+        width: 100%;
+    }
+
+    .flex-text-side {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: none !important;
+    }
+
+    .flex-img-side {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: none !important;
+        min-width: 0 !important;
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Center visuals on mobile */
+        text-align: center;
+    }
+
+    /* Specifically center the main referral card as requested */
+    .flex-img-side .referral-card-light {
+        align-self: center;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+    }
+
+    .flex-img-side img {
+        margin-left: auto;
+    }
+
+    /* Force every container inside these to be full width */
+    .flex-img-side > *, .flex-text-side > * {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Global Mobile Button & Card Full-Width Enforcement */
+    .btn-compact-blue,
+    .btn-yellow-solid,
+    .btn-h2s-gradient,
+    .btn-blue-outline,
+    .referral-card-horizontal,
+    .referral-card-light,
+    .primary-btn,
+    .secondary-btn {
+        display: flex !important;
+        width: 100% !important;
+        min-width: 100% !important;
+        max-width: 100% !important;
+        margin: 12px 0 !important;
+        box-sizing: border-box !important;
+        justify-content: center !important;
+        text-align: center !important;
+        white-space: normal !important;
+    }
+}
+
 @media (max-width: 768px) {
+    /* Global Section Spacing */
+    section {
+        padding: 60px 0;
+    }
+
+    /* Hero CTA Section Mobile */
+    .hero-cta-floating {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .referral-card-dark, 
+    .registration-deadline-card,
+    .secondary-info-card {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .landing-overview {
+        padding: 60px 0 40px;
+    }
+
+    .onboarding {
+        padding: 0 0 60px 0;
+    }
+
+    .team-formation-section {
+        padding: 60px 0 !important;
+    }
+    
+    /* Button Group Wrap */
+    .btn-group {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .primary-btn, 
+    .secondary-btn, 
+    .btn-yellow-solid, 
+    .btn-blue-outline, 
+    .btn-h2s-gradient, 
+    .btn-compact-blue, 
+    .btn-mini {
+        width: 100% !important;
+        min-width: 100% !important;
+        max-width: 100% !important;
+        display: flex !important;
+        text-align: center !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+        white-space: normal !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    
+    /* Why this section */
+    .why-this-page {
+        padding: 32px 20px;
+        margin: 32px 0;
+        border-radius: 0;
+        border-right: none;
+        border-left: none;
+    }
+    
+    .why-this-content {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    
+    /* Good Luck row */
     .good-luck-row {
         gap: 16px;
         flex-wrap: wrap;
     }
+
     .good-luck-text {
         width: 100%;
-        order: -1; /* Move text to top on mobile if it wraps */
-        font-size: 2rem;
-        margin-bottom: 8px;
+        order: -1;
+        margin-bottom: 12px;
+        font-size: var(--fs-lg);
     }
+
     .good-luck-row img {
         width: 36px;
         height: 36px;
+    }
+
+    .footer {
+        padding: 60px var(--side-padding);
+    }
+
+    /* Footer Stacking */
+    .footer-container {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "left"
+            "right"
+            "credit";
+        gap: 32px; /* Uniform gap between main columns */
+    }
+
+    .footer-logos {
+        margin-bottom: 32px; /* Matches uniform gap */
+    }
+
+    .footer-text {
+        margin-bottom: 0; /* Let grid gap handle spacing */
+    }
+
+    .contact-title {
+        margin-bottom: 32px; /* Matches uniform gap */
+    }
+
+    .contact-methods {
+        grid-template-columns: 1fr;
+        gap: 32px; /* Uniform gap between contact cards */
+    }
+
+    .contact-card {
+        gap: 12px;
+    }
+
+    .footer-credits {
+        margin-top: 0; /* Let grid gap handle spacing uniformly */
     }
 }

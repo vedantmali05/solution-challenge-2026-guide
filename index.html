@@ -24,6 +24,12 @@
 
 <body>
 
+    <!-- TOP LOGO BAR (DARK THEME) -->
+    <nav class="top-logo-bar theme-dark">
+        <img src="assets/logos/gdg-on-campus-dark.png" alt="GDG On Campus PRMIT&R" class="top-bar-logo">
+        <img src="assets/logos/h2s-dark.png" alt="Hack2Skill" class="top-bar-logo">
+    </nav>
+
     <!-- SECTION 1 – HERO HEADER -->
 
 
@@ -39,6 +45,45 @@
     </header>
 
     <div class="hero-cta-floating">
+        <!-- Info Card -->
+        <div class="secondary-info-card">
+            <div class="info-icon-circle">?</div>
+            <div class="info-content">
+                <p class="info-text">
+                    This is a step-by-step guide to help you through the Solution Challenge registration. Find the official campaign link in <strong>Step 4</strong> below.
+                </p>
+            </div>
+        </div>
+
+        <!-- Registration Deadline Countdown Card -->
+        <div class="registration-deadline-card">
+            <p class="deadline-label">Registration Ends on</p>
+            <p class="deadline-time-text">Wed, Apr 15, 2026 9:02 PM (IST)</p>
+            <div class="timer-display" id="reg-countdown">
+                <!-- Javascript will inject segments here -->
+                <div class="timer-segment" id="timer-days-segment">
+                    <span class="segment-value" id="days-val">--</span>
+                    <span class="segment-label">Days</span>
+                </div>
+                <span class="timer-divider" id="divider-days">:</span>
+                <div class="timer-segment">
+                    <span class="segment-value" id="hours-val">--</span>
+                    <span class="segment-label">Hrs</span>
+                </div>
+                <span class="timer-divider">:</span>
+                <div class="timer-segment">
+                    <span class="segment-value" id="min-val">--</span>
+                    <span class="segment-label">Min</span>
+                </div>
+                <span class="timer-divider" id="divider-sec">:</span>
+                <div class="timer-segment" id="timer-sec-segment">
+                    <span class="segment-value" id="sec-val">--</span>
+                    <span class="segment-label">Sec</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Referral Code Card -->
         <div class="referral-card-dark" onclick="copyToClipboard('XR3UEP', this)">
             <div class="card-accents">
                 <span class="accent-dot blue"></span>
@@ -49,15 +94,6 @@
             <p class="card-label">Your referral code</p>
             <div class="card-code">XR3UEP</div>
             <p class="card-hint">tap to copy</p>
-        </div>
-        <div class="secondary-info-card">
-            <div class="info-icon-circle">?</div>
-            <div class="info-content">
-                <p class="info-text">
-                    Official site link available in the last section,
-                    <span class="info-subtext">first complete the pre-requisites</span>
-                </p>
-            </div>
         </div>
     </div>
 
@@ -89,6 +125,9 @@
                         <a href="#step-3" class="step-nav-item"><span class="nav-step-num">3. </span>Referral Code</a>
                         <a href="#step-4" class="step-nav-item"><span class="nav-step-num">4. </span>Registration</a>
                     </div>
+                    <div class="nav-extra-logo">
+                        <img src="assets/logos/build-with-ai.png" alt="Build with AI" class="side-nav-logo">
+                    </div>
                 </nav>
             </div>
             <div class="steps-cards-container">
@@ -116,7 +155,7 @@
                         <li>
                             <div class="flex-step-content">
                                 <span class="flex-text-side">Sign in or create your Google Developer Account</span>
-                                <div class="flex-img-side" style="display: flex; justify-content: flex-end;">
+                                <div class="flex-img-side">
                                     <a href="https://developers.google.com/program" target="_blank"
                                         class="btn-compact-blue">
                                         GDP Account
@@ -135,7 +174,7 @@
                             <div class="flex-step-content">
                                 <span class="flex-text-side">Navigate to <strong>My Profile</strong> tab, or click on
                                     following link button</span>
-                                <div class="flex-img-side" style="display: flex; justify-content: flex-end;">
+                                <div class="flex-img-side">
                                     <a href="https://developers.google.com/profile/u/" target="_blank"
                                         class="btn-compact-blue">
                                         My Profile
@@ -155,7 +194,7 @@
                                 <div class="flex-text-side">
                                     <span>Click on <strong>"Set a custom web address"</strong> button as shown in
                                         screenshot.</span>
-                                    <p class="step-plain-text" style="font-size: 1rem; opacity: 0.8; margin-top: 12px;">
+                                    <p class="step-plain-text" style="opacity: 0.8; margin-top: 12px;">
                                         (You'll be redirected to Accounts tab in GDP Profile Settings)</p>
                                 </div>
                                 <div class="flex-img-side">
@@ -191,9 +230,9 @@
                         <div class="flex-text-side">
                             <p class="step-plain-text">Use this referral code during registration so our team can
                                 provide <strong>direct support and guidance</strong> throughout your journey.</p>
-                            <p class="step-plain-text">Use it on the next step</p>
+                            <p class="step-plain-text"><span class="red-hint">Use it on the next step</span></p>
                         </div>
-                        <div class="flex-img-side" style="display: flex; justify-content: center;">
+                        <div class="flex-img-side">
                             <div class="referral-card-light" onclick="copyToClipboard('XR3UEP', this)">
                                 <div class="card-accents">
                                     <span class="accent-dot blue"></span>
@@ -219,7 +258,7 @@
                                     <span>Visit the official <strong>Solution Challenge</strong> page to begin the
                                         registration process.</span>
                                 </div>
-                                <div class="flex-img-side" style="display: flex; justify-content: flex-end;">
+                                <div class="flex-img-side">
                                     <a href="https://promptwars.in/solutionchallenge2026.html" target="_blank"
                                         class="btn-yellow-solid">
                                         Solution Challenge 2026
@@ -369,8 +408,13 @@
             <!-- ROW 1: TEAM INTRODUCTION -->
             <div class="overview-left">
                 <h2 class="overview-title">Team Formation</h2>
+            </div>
+            <div class="overview-right">
+                <p>As you are now registered, you are required to form a team.</p>
+                <p>You may have a team of <span class="highlight-blue">1 to 4 participants</span>, but need a Team
+                    created even for a single participant too.</p>
                 <a href="https://vision.hack2skill.com/event/solution-challenge-2026/dashboard/team-management?utm_source=hack2skill&utm_medium=homepage"
-                    target="_blank" class="btn-h2s-gradient" style="margin-top: 24px;">
+                    target="_blank" class="btn-h2s-gradient" style="margin-top: 0; margin-bottom: 24px;">
                     Open Dashboard
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
                         stroke-linecap="round" stroke-linejoin="round">
@@ -379,37 +423,34 @@
                         <line x1="10" y1="14" x2="21" y2="3"></line>
                     </svg>
                 </a>
-            </div>
-            <div class="overview-right">
-                <p>As you are now registered, you are required to form a team.</p>
-                <p>You may have a team of <span class="highlight-blue">1 to 4 participants</span>, but need a Team
-                    created even for a single participant too.</p>
                 <p>Follow the steps below to manage your squad.</p>
             </div>
             <!-- ROW 2: TEAM SHOWCASE -->
             <div class="showcase-left">
                 <div class="showcase-step active" onclick="switchShowcase(0)">
-                    <h4>1. Create Team <span class="badge">Leader</span></h4>
+                    <h4>1. Create Team</h4>
                     <p class="step-desc">Go to the 'Team Management' tab on your dashboard and click on the 'Create a
                         Team' button.</p>
                 </div>
                 <div class="showcase-step" onclick="switchShowcase(1)">
-                    <h4>2. Add Team Details <span class="badge">Leader</span></h4>
+                    <h4>2. Add Team Details</h4>
                     <p class="step-desc">Fill in your unique team name, add a description, and upload your team's logo
                         in the popup.</p>
                 </div>
                 <div class="showcase-step" onclick="switchShowcase(2)">
-                    <h4>3. Invite Members <span class="badge">Leader</span></h4>
+                    <h4>3. Invite Members</h4>
                     <p class="step-desc">Click 'Copy Link' under the Invite Member card to get your unique team
                         invitation URL.</p>
                 </div>
-                <div class="showcase-step" onclick="switchShowcase(3)">
-                    <h4>4. Join via Link <span class="badge member">Member</span></h4>
+                <div class="showcase-step showcase-member-step" onclick="switchShowcase(3)">
+                    <h4>4. Join via Link</h4>
                     <p class="step-desc">Teammates should paste the copied link in their browser and click 'Join Team'
-                        to send a request.</p>
+                        to send a request.
+                        <span class="member-highlight">Performed by the Team Member, not the leader.</span>
+                    </p>
                 </div>
                 <div class="showcase-step" onclick="switchShowcase(4)">
-                    <h4>5. Manage Requests <span class="badge">Leader</span></h4>
+                    <h4>5. Manage Requests</h4>
                     <p class="step-desc">View incoming requests in the 'Requests Received' list and click 'Accept' to
                         finalize your squad.</p>
                 </div>
@@ -439,15 +480,59 @@
 
     <!-- SECTION 8 – FOOTER -->
     <footer class="footer">
-        <div class="footer-logos">
-            <img src="assets/logos/_GDGoC - Horizontal - Light.png" alt="GDG On Campus PRMIT&R" class="footer-logo">
-            <img src="assets/logos/build-with-ai.png" alt="Build with AI" class="footer-logo">
-            <img src="assets/logos/H2S_Gradient_Logo.png" alt="Hack2Skill" class="footer-logo">
+        <div class="footer-container">
+            <div class="footer-left">
+                <div class="footer-logos">
+                    <img src="assets/logos/gdg-on-campus-dark.png" alt="GDG On Campus PRMIT&R" class="footer-logo">
+                    <img src="assets/logos/h2s-dark.png" alt="Hack2Skill" class="footer-logo">
+                </div>
+                <p class="footer-text">
+                    This is a community onboarding page created by <strong>GDG On Campus PRMIT&R</strong> to help students
+                    register for Solution Challenge 2026. We are not the official organizers but community advocates.
+                </p>
+            </div>
+
+            <div class="footer-right">
+                <h3 class="contact-title">Contact Us</h3>
+                
+                <div class="contact-methods">
+                    <!-- Email Method -->
+                    <div class="contact-card">
+                        <p class="contact-label">Support Email</p>
+                        <div class="copy-pill" onclick="copyToClipboard('vedantmali05@gmail.com', this)">
+                            <span class="copy-text">vedantmali05@gmail.com</span>
+                            <div class="icon-wrapper">
+                                <svg class="copy-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34A853" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </div>
+                        </div>
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=vedantmali05@gmail.com&su=Help%20needed%20for%20Solution%20Challenge%202026" target="_blank" class="contact-action-btn red">
+                            Open in Gmail
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                        </a>
+                    </div>
+
+                    <!-- WhatsApp Method -->
+                    <div class="contact-card">
+                        <p class="contact-label">WhatsApp Support</p>
+                        <div class="copy-pill" onclick="copyToClipboard('+919623080430', this)">
+                            <span class="copy-text">+91 9623080430</span>
+                            <div class="icon-wrapper">
+                                <svg class="copy-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34A853" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/919623080430?text=Hello%21%20I%20am%20using%20your%20Onboarding%20Guide%20and%20need%20some%20help%20with%20Solution%20Challenge%202026." target="_blank" class="contact-action-btn green">
+                            Chat on WhatsApp
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <p class="footer-credits">
+                Site Created by: <strong>Vedant Mali, Sneha Giri & Antigravity</strong>
+            </p>
         </div>
-        <p class="footer-text">
-            This is a community onboarding page created by <strong>GDG On Campus PRMIT&R</strong> to help students
-            register for Solution Challenge 2026. We are not the official organizers but community advocates.
-        </p>
     </footer>
 
 
